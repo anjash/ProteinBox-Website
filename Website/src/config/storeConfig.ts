@@ -72,18 +72,18 @@ export const STORE_CONFIG = {
     heroSubheadline:
       'Freshly prepared, protein-packed meals designed for your fitness journey.',
     logoPath: '/images/logo.jpg',
-    serviceArea: 'Dumdum and adjoining areas',
+    serviceArea: 'Pincode-verified delivery',
     customerRating: '4.4/5',
     bowlsDelivered: '100+',
     instagramHandle: '@proteinbox_ccu',
     shortDescription:
-      'ProteinBox crafts fresh, high-protein meal bowls tailored for gym-goers, athletes, and health-conscious individuals across Dumdum and adjoining areas.',
+      'ProteinBox crafts fresh, high-protein meal bowls tailored for gym-goers, athletes, and health-conscious individuals.',
   },
 
   promoBanner: {
     enabled: true,
     badge: 'FRESHLY PREPARED DAILY',
-    text: 'High-protein meal bowls & flexible 7, 15, and 30-day subscriptions — Now serving Dumdum and adjoining areas.',
+    text: 'High-protein meal bowls & flexible subscription plans — freshly prepared daily for your fitness goals.',
   },
 
   contact: {
@@ -176,7 +176,7 @@ export const STORE_CONFIG = {
     {
       question: 'Do you deliver everywhere?',
       answer:
-        'We currently serve Dumdum and adjoining areas. Enter your 6-digit pincode during checkout and our team will personally verify delivery availability for your exact location.',
+        'Delivery availability depends on your location. Enter your 6-digit pincode during checkout and our team will personally verify delivery availability for your exact address before confirming.',
     },
     {
       question: 'How are delivery charges calculated?',

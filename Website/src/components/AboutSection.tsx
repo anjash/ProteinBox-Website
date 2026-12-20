@@ -48,9 +48,9 @@ export function AboutSection() {
             <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#141418] p-4">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#E11D25]" />
               <div>
-                <h3 className="text-sm font-bold text-white">Verified Local Delivery</h3>
+                <h3 className="text-sm font-bold text-white">Verified Delivery</h3>
                 <p className="mt-1 text-xs text-zinc-400">
-                  Serving {STORE_CONFIG.brand.serviceArea} with personal pincode checks.
+                  Every order includes personal pincode verification before confirmation.
                 </p>
               </div>
             </div>

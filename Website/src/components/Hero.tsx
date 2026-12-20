@@ -64,7 +64,7 @@ export function Hero() {
         <div className="min-w-0 lg:col-span-7">
           <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#E11D25]/40 bg-[#E11D25]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FDE6C4]">
             <MapPin className="h-3.5 w-3.5 text-[#E11D25]" />
-            <span>Serving {STORE_CONFIG.brand.serviceArea}</span>
+            <span>{STORE_CONFIG.brand.serviceArea}</span>
           </div>
 
           <div className="mb-5 flex items-center gap-4">

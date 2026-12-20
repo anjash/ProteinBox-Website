@@ -35,7 +35,7 @@ export function ContactFooter() {
 
             <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#141418] px-3.5 py-2 text-xs font-medium text-zinc-300">
               <MapPin className="h-4 w-4 text-[#E11D25]" />
-              <span>Service Area: {STORE_CONFIG.brand.serviceArea}</span>
+              <span>Delivery availability verified by pincode</span>
             </div>
           </div>
 
