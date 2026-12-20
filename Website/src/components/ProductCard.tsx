@@ -86,7 +86,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <span className="text-[11px] text-zinc-500">Per Bowl</span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2 text-center">
+          <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
             <div className="rounded-lg bg-[#16161B] p-2">
               <span className="block text-[10px] uppercase text-zinc-400">Protein</span>
               <span className="mt-0.5 block text-xs font-bold text-white">

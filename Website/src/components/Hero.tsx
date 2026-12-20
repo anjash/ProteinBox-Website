@@ -57,11 +57,11 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="poster-slash-bg relative overflow-hidden border-b border-white/10 py-14 sm:py-20 lg:py-24"
+      className="poster-slash-bg relative overflow-hidden border-b border-white/10 py-10 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Copy */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#E11D25]/40 bg-[#E11D25]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FDE6C4]">
             <MapPin className="h-3.5 w-3.5 text-[#E11D25]" />
             <span>Serving {STORE_CONFIG.brand.serviceArea}</span>
@@ -92,10 +92,10 @@ export function Hero() {
             {STORE_CONFIG.brand.heroSubheadline}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href="#menu"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#E11D25] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-[#E11D25]/25 transition hover:bg-[#C8171E] focus:outline-none focus:ring-2 focus:ring-[#E11D25] focus:ring-offset-2 focus:ring-offset-[#0A0A0C]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E11D25] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-[#E11D25]/25 transition hover:bg-[#C8171E] focus:outline-none focus:ring-2 focus:ring-[#E11D25] focus:ring-offset-2 focus:ring-offset-[#0A0A0C] sm:w-auto"
             >
               <span>Explore Our Bowls</span>
               <ArrowRight className="h-4 w-4" />
@@ -103,7 +103,7 @@ export function Hero() {
 
             <a
               href="#subscriptions"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#16161A] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#FDE6C4] transition hover:border-[#FDE6C4]/40 hover:bg-[#1E1E24]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#16161A] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#FDE6C4] transition hover:border-[#FDE6C4]/40 hover:bg-[#1E1E24] sm:w-auto"
             >
               Subscription Plans
             </a>
@@ -126,7 +126,7 @@ export function Hero() {
         </div>
 
         {/* Right Side: Instagram Profile Posts Carousel */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <div
             className="relative mx-auto max-w-md rounded-2xl border border-white/15 bg-[#141418]/90 p-4 shadow-2xl shadow-[#E11D25]/10 backdrop-blur-sm"
             onMouseEnter={() => setIsPaused(true)}

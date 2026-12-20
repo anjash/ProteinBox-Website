@@ -19,27 +19,27 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0C]/90 backdrop-blur-md">
       {STORE_CONFIG.promoBanner.enabled && (
-        <div className="bg-[#E11D25] px-4 py-1.5 text-center text-xs font-medium tracking-wide text-white">
-          <span className="mr-2 inline-block rounded bg-black/30 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+        <div className="bg-[#E11D25] px-3 py-1 text-center text-[11px] font-medium leading-snug tracking-wide text-white sm:px-4 sm:py-1.5 sm:text-xs">
+          <span className="mr-1.5 inline-block rounded bg-black/30 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:mr-2">
             {STORE_CONFIG.promoBanner.badge}
           </span>
           <span>{STORE_CONFIG.promoBanner.text}</span>
         </div>
       )}
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
         {/* Brand Logo */}
-        <a href="#top" className="flex items-center gap-3 focus:outline-none">
+        <a href="#top" className="flex min-w-0 items-center gap-2.5 focus:outline-none sm:gap-3">
           <img
             src={STORE_CONFIG.brand.logoPath}
             alt={`${STORE_CONFIG.brand.name} logo`}
-            className="h-11 w-11 rounded-lg border border-white/15 object-cover"
+            className="h-10 w-10 shrink-0 rounded-lg border border-white/15 object-cover sm:h-11 sm:w-11"
           />
-          <div className="leading-tight">
-            <span className="font-display block text-xl font-extrabold uppercase tracking-wider text-white">
+          <div className="min-w-0 leading-tight">
+            <span className="font-display block truncate text-lg font-extrabold uppercase tracking-wider text-white sm:text-xl">
               {STORE_CONFIG.brand.name}
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E11D25]">
+            <span className="block truncate text-[9px] font-semibold uppercase tracking-[0.1em] text-[#E11D25] sm:text-[10px] sm:tracking-[0.18em]">
               {STORE_CONFIG.brand.tagline}
             </span>
           </div>

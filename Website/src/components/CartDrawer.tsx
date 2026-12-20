@@ -93,7 +93,7 @@ export function CartDrawer() {
         if (e.target === e.currentTarget) closeCart();
       }}
     >
-      <div className="flex h-full w-full max-w-lg flex-col border-l border-white/10 bg-[#0E0E12] shadow-2xl">
+      <div className="flex h-[100dvh] w-full max-w-lg flex-col border-l border-white/10 bg-[#0E0E12] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-2.5">
@@ -271,7 +271,7 @@ export function CartDrawer() {
                       setCustomer((c) => ({ ...c, name: e.target.value }))
                     }
                     placeholder="Enter your full name"
-                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -293,7 +293,7 @@ export function CartDrawer() {
                       setCustomer((c) => ({ ...c, contactNumber: e.target.value }))
                     }
                     placeholder="e.g. 9876543210"
-                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -315,7 +315,7 @@ export function CartDrawer() {
                       setCustomer((c) => ({ ...c, address: e.target.value }))
                     }
                     placeholder="House/Flat no., street, landmark, area"
-                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -342,7 +342,7 @@ export function CartDrawer() {
                       setCustomer((c) => ({ ...c, pincode: digitsOnly }));
                     }}
                     placeholder="e.g. 700028"
-                    className="w-full rounded-xl border border-white/20 bg-[#0A0A0C] px-3.5 py-2.5 text-sm font-bold tracking-widest text-white placeholder:font-normal placeholder:tracking-normal placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none"
+                    className="w-full rounded-xl border border-white/20 bg-[#0A0A0C] px-3.5 py-2.5 text-base font-bold tracking-widest text-white placeholder:font-normal placeholder:tracking-normal placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none sm:text-sm"
                   />
                   <p className="mt-2 text-xs leading-relaxed text-zinc-300">
                     {STORE_CONFIG.delivery.pincodeNotice}
@@ -364,7 +364,7 @@ export function CartDrawer() {
                       setCustomer((c) => ({ ...c, instructions: e.target.value }))
                     }
                     placeholder="Preferred time slot, gate instructions, etc."
-                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-base text-white placeholder:text-zinc-500 focus:border-[#E11D25] focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -391,7 +391,7 @@ export function CartDrawer() {
 
         {/* Sticky Footer Checkout CTA */}
         {items.length > 0 && (
-          <div className="border-t border-white/10 bg-[#0A0A0C] px-5 py-4">
+          <div className="border-t border-white/10 bg-[#0A0A0C] px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <p className="mb-2.5 text-[11px] text-zinc-400">
               {STORE_CONFIG.delivery.deliveryDisclaimer}
             </p>
