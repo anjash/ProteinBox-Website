@@ -64,6 +64,16 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface CustomerReview {
+  id: string;
+  name: string;
+  rating: number;
+  bowl: string;
+  comment: string;
+  date: string;
+  verified?: boolean;
+}
+
 export const STORE_CONFIG = {
   brand: {
     name: 'ProteinBox',
@@ -92,7 +102,21 @@ export const STORE_CONFIG = {
     /** Used for https://wa.me/<number> checkout & contact links */
     whatsappOrderNumber: '918961140041',
     instagramUrl: 'https://www.instagram.com/proteinbox_ccu?dmpr=a2pxdWpiYmgzdXE=',
+    /**
+     * Optional: Paste a free Behold.so JSON feed URL (e.g. "https://feeds.behold.so/YOUR_FEED_ID")
+     * or an Instagram Graph API endpoint to automatically load ALL @proteinbox_ccu posts.
+     * Leave null to use the built-in featured posts.
+     */
+    instagramFeedUrl: null as string | null,
     facebookUrl: 'https://www.facebook.com/profile.php?id=61597415824793',
+  },
+
+  reviews: {
+    /**
+     * Optional: Paste a Formspree / Google Apps Script / API endpoint URL to collect
+     * reviews centrally. Customers can also send their review directly to your WhatsApp.
+     */
+    submitEndpoint: null as string | null,
   },
 
   delivery: {
@@ -344,3 +368,9 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
+
+/**
+ * Add approved real customer reviews here so every visitor sees them.
+ * Leave empty until you receive real customer reviews.
+ */
+export const VERIFIED_REVIEWS: CustomerReview[] = [];

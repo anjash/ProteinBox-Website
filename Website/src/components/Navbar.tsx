@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'Subscriptions', href: '#subscriptions' },
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'About', href: '#about' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];

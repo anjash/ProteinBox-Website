@@ -1,59 +1,142 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Instagram,
   MapPin,
   Star,
 } from 'lucide-react';
 import { STORE_CONFIG } from '../config/storeConfig';
 
-const INSTAGRAM_POSTS = [
+interface InstaPost {
+  id: string;
+  image: string;
+  title: string;
+  caption: string;
+  permalink: string;
+}
+
+const FALLBACK_INSTAGRAM_POSTS: InstaPost[] = [
   {
     id: 'post-all-rounder',
     image: '/images/all-rounder-bowl.jpg',
     title: 'All Rounder Bowl',
     caption: '≈63g Protein · 100g Cooked Chicken, Soya Chunks & Boiled Egg',
+    permalink: STORE_CONFIG.contact.instagramUrl,
   },
   {
     id: 'post-plant-power',
     image: '/images/plant-power-bowl.jpg',
     title: 'Plant Power Bowl',
     caption: '≈45g Protein · Paneer Cubes, Soya Chunks, Chickpeas & Fresh Salad',
+    permalink: STORE_CONFIG.contact.instagramUrl,
   },
   {
     id: 'post-protein-max',
     image: '/images/protein-max-bowl.jpg',
     title: 'Protein Max Bowl',
     caption: '≈88g Protein · 250g Grilled Chicken & 2 Boiled Eggs',
+    permalink: STORE_CONFIG.contact.instagramUrl,
   },
 ];
 
 export function Hero() {
+  const [posts, setPosts] = useState<InstaPost[]>(FALLBACK_INSTAGRAM_POSTS);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
 
   useEffect(() => {
-    if (isPaused) return;
+    const feedUrl = STORE_CONFIG.contact.instagramFeedUrl;
+    if (!feedUrl) return;
+
+    let cancelled = false;
+    fetch(feedUrl)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        const rawList = Array.isArray(data)
+          ? data
+          : Array.isArray(data.posts)
+            ? data.posts
+            : Array.isArray(data.data)
+              ? data.data
+              : [];
+
+        const mapped: InstaPost[] = rawList
+          .filter(
+            (item: Record<string, unknown>) =>
+              typeof (item.mediaUrl || item.media_url) === 'string'
+          )
+          .map((item: Record<string, unknown>, idx: number) => ({
+            id: String(item.id ?? `ig-${idx}`),
+            image: String(
+              (item.sizes as Record<string, { mediaUrl?: string }> | undefined)
+                ?.medium?.mediaUrl ??
+                item.mediaUrl ??
+                item.media_url
+            ),
+            title: STORE_CONFIG.brand.instagramHandle,
+            caption: String(item.caption ?? 'ProteinBox on Instagram'),
+            permalink: String(item.permalink ?? STORE_CONFIG.contact.instagramUrl),
+          }));
+
+        if (mapped.length > 0) {
+          setPosts(mapped);
+          setActiveSlide(0);
+        }
+      })
+      .catch(() => {
+        // Keep fallback posts if live feed fails
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || posts.length <= 1) return;
     const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % INSTAGRAM_POSTS.length);
+      setActiveSlide((prev) => (prev + 1) % posts.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, posts.length]);
 
   const prevSlide = () => {
-    setActiveSlide(
-      (prev) => (prev - 1 + INSTAGRAM_POSTS.length) % INSTAGRAM_POSTS.length
-    );
+    setActiveSlide((prev) => (prev - 1 + posts.length) % posts.length);
   };
 
   const nextSlide = () => {
-    setActiveSlide((prev) => (prev + 1) % INSTAGRAM_POSTS.length);
+    setActiveSlide((prev) => (prev + 1) % posts.length);
   };
 
-  const currentPost = INSTAGRAM_POSTS[activeSlide];
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    setIsPaused(true);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    const dy = e.changedTouches[0].clientY - touchStartY.current;
+    touchStartX.current = null;
+    touchStartY.current = null;
+
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) nextSlide();
+      else prevSlide();
+    }
+    setIsPaused(false);
+  };
+
+  const currentPost = posts[activeSlide] ?? posts[0];
+
   return (
     <section
       id="top"
@@ -134,44 +217,64 @@ export function Hero() {
           >
             {/* Profile Header */}
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <div className="flex items-center gap-2.5">
+              <a
+                href={STORE_CONFIG.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-w-0 items-center gap-2.5"
+              >
                 <img
                   src={STORE_CONFIG.brand.logoPath}
                   alt="ProteinBox Instagram profile"
-                  className="h-9 w-9 rounded-full border border-[#E11D25]/60 object-cover"
+                  className="h-9 w-9 shrink-0 rounded-full border border-[#E11D25]/60 object-cover"
                 />
-                <div className="leading-tight">
-                  <p className="text-xs font-bold text-white">
+                <div className="min-w-0 leading-tight">
+                  <p className="truncate text-xs font-bold text-white">
                     {STORE_CONFIG.brand.instagramHandle}
                   </p>
-                  <p className="text-[11px] text-zinc-400">Instagram Highlights</p>
+                  <p className="text-[11px] text-zinc-400">
+                    Instagram Posts ({activeSlide + 1}/{posts.length})
+                  </p>
                 </div>
-              </div>
+              </a>
 
               <a
                 href={STORE_CONFIG.contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#E11D25] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#C8171E]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E11D25] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-[#C8171E]"
               >
                 <Instagram className="h-3.5 w-3.5" />
                 <span>Follow</span>
               </a>
             </div>
 
-            {/* Carousel Frame */}
-            <div className="relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0C] p-2">
-              <img
-                src={currentPost.image}
-                alt={currentPost.title}
-                className="h-full w-full object-contain object-center transition duration-500"
-              />
+            {/* Swipeable Carousel Frame */}
+            <div
+              className="relative aspect-square touch-pan-y select-none overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0C] p-2"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              <a
+                href={currentPost.permalink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block h-full w-full"
+                aria-label={`View ${currentPost.title} on Instagram`}
+              >
+                <img
+                  src={currentPost.image}
+                  alt={currentPost.title}
+                  draggable={false}
+                  className="h-full w-full object-contain object-center transition duration-500"
+                />
+              </a>
 
               <button
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous Instagram post"
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/75 p-1.5 text-white transition hover:border-[#E11D25] hover:bg-[#E11D25]"
+                className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/80 p-2.5 text-white transition active:scale-95 hover:border-[#E11D25] hover:bg-[#E11D25]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -180,7 +283,7 @@ export function Hero() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next Instagram post"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/75 p-1.5 text-white transition hover:border-[#E11D25] hover:bg-[#E11D25]"
+                className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/80 p-2.5 text-white transition active:scale-95 hover:border-[#E11D25] hover:bg-[#E11D25]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -197,8 +300,12 @@ export function Hero() {
                 </p>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5" role="tablist" aria-label="Instagram post slides">
-                {INSTAGRAM_POSTS.map((post, index) => (
+              <div
+                className="flex shrink-0 items-center gap-1.5"
+                role="tablist"
+                aria-label="Instagram post slides"
+              >
+                {posts.map((post, index) => (
                   <button
                     key={post.id}
                     type="button"
@@ -206,10 +313,10 @@ export function Hero() {
                     aria-selected={index === activeSlide}
                     aria-label={`Show ${post.title}`}
                     onClick={() => setActiveSlide(index)}
-                    className={`h-2 rounded-full transition-all ${
+                    className={`h-2.5 rounded-full transition-all ${
                       index === activeSlide
                         ? 'w-5 bg-[#E11D25]'
-                        : 'w-2 bg-zinc-600 hover:bg-zinc-400'
+                        : 'w-2.5 bg-zinc-600 hover:bg-zinc-400'
                     }`}
                   />
                 ))}
@@ -225,6 +332,7 @@ export function Hero() {
             >
               <Instagram className="h-4 w-4 text-[#E11D25]" />
               <span>Follow on Instagram</span>
+              <ExternalLink className="h-3.5 w-3.5 opacity-75" />
             </a>
           </div>
         </div>

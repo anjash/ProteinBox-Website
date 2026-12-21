@@ -6,6 +6,7 @@ import { MenuSection } from './components/MenuSection';
 import { SubscriptionOverview } from './components/SubscriptionOverview';
 import { HowItWorks } from './components/HowItWorks';
 import { AboutSection } from './components/AboutSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactFooter } from './components/ContactFooter';
 import { CartDrawer } from './components/CartDrawer';
@@ -22,6 +23,7 @@ export function App() {
           <SubscriptionOverview />
           <HowItWorks />
           <AboutSection />
+          <ReviewsSection />
           <FaqSection />
         </main>
         <ContactFooter />
